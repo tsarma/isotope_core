@@ -110,7 +110,7 @@ class Backend extends ContaoBackend
             return $arrSubdivisions[$country][$subdivision];
         }
 
-        if (\is_array($arrSubdivisions[$country])) {
+        if (\is_array($arrSubdivisions[$country] ?? null)) {
             foreach ($arrSubdivisions[$country] as $regionGroup) {
                 if (\is_array($regionGroup)) {
                     foreach ($regionGroup as $regions) {
@@ -382,6 +382,7 @@ class Backend extends ContaoBackend
                 $arrAttribs['strTable']     = $dc->table;
                 $arrAttribs['strField']     = $strField;
                 $arrAttribs['activeRecord'] = $dc->activeRecord;
+                $arrAttribs['currentRecord'] = $intId;
 
                 /** @var \Isotope\Widget\MediaManager $objWidget */
                 $objWidget = new $GLOBALS['BE_FFL']['mediaManager']($arrAttribs);
